@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pemesanan - IYASA Coffee House</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7e7ce;
+            color: #4b2918;
+        }
+
+        header {
+            height: 110px;
+            background-color: #fffaf3;
+            border-bottom: 1px solid #dfc19f;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 4%;
+        }
+
+        .logo img {
+            width: 90px;
+            height: 90px;
+            object-fit: contain;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #3d2113;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #a84d28;
+        }
+
+        nav a.active {
+            background-color: #824622;
+            color: white;
+            padding: 11px 20px;
+            border-radius: 25px;
+        }
+
+        .judul {
+            text-align: center;
+            padding: 50px 20px 25px;
+        }
+
+        .judul .icon {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        .judul h1 {
+            font-size: 36px;
+            color: #4b2918;
+            margin-bottom: 8px;
+        }
+
+        .judul p {
+            color: #704d38;
+            font-size: 15px;
+        }
+
+        .garis {
+            width: 70px;
+            height: 3px;
+            background-color: #b85d35;
+            margin: 15px auto;
+            border-radius: 5px;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 900px;
+            margin: 10px auto 60px;
+            background-color: #fffaf3;
+            border: 1px solid #dfc19f;
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 8px 25px rgba(92, 58, 33, 0.12);
+        }
+
+        .container h2 {
+            text-align: center;
+            color: #70401f;
+            margin-bottom: 25px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 15px;
+        }
+
+        td:first-child {
+            width: 30%;
+            font-weight: bold;
+            color: #5c351f;
+            padding-right: 20px;
+            vertical-align: top;
+            padding-top: 13px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #d8b58e;
+            border-radius: 10px;
+            background-color: #fffdf9;
+            color: #4b2918;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #a85a32;
+            box-shadow: 0 0 5px rgba(168, 90, 50, 0.2);
+        }
+
+        textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .tombol {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        button {
+            background-color: #824622;
+            color: white;
+            border: none;
+            padding: 14px 35px;
+            border-radius: 25px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #a85a32;
+            transform: translateY(-2px);
+        }
+
+        .catatan {
+            margin-top: 25px;
+            padding: 15px;
+            background-color: #f7e7ce;
+            border-left: 4px solid #a85a32;
+            border-radius: 8px;
+            font-size: 13px;
+            color: #68452e;
+            line-height: 1.6;
+        }
+
+        .kontak {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #dfc19f;
+        }
+
+        .kontak h3 {
+            color: #70401f;
+            margin-bottom: 10px;
+        }
+
+        .kontak p {
+            font-size: 14px;
+            margin: 6px 0;
+            color: #68452e;
+        }
+
+        .kontak a {
+            color: #824622;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .kontak a:hover {
+            color: #b85d35;
+            text-decoration: underline;
+        }
+
+        footer {
+            background-color: #4b2918;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        footer a {
+            color: #f7e7ce;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 700px) {
+            header {
+                height: auto;
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .logo img {
+                width: 75px;
+                height: 75px;
+            }
+
+            nav {
+                gap: 10px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            nav a.active {
+                padding: 9px 14px;
+            }
+
+            .judul {
+                padding-top: 35px;
+            }
+
+            .judul h1 {
+                font-size: 27px;
+            }
+
+            .judul p {
+                font-size: 14px;
+                line-height: 1.5;
+            }
+
+            .container {
+                width: 92%;
+                padding: 20px;
+            }
+
+            table,
+            tbody,
+            tr,
+            td {
+                display: block;
+                width: 100%;
+            }
+
+            td:first-child {
+                padding-bottom: 7px;
+                padding-right: 0;
+            }
+
+            td:last-child {
+                padding-bottom: 8px;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+
+        <div class="logo">
+            <img src="img/LOGO.png" alt="Logo IYASA Coffee House">
+        </div>
+
+        <nav>
+            <a href="index.html">HOME</a>
+            <a href="produk.html">PRODUK</a>
+            <a href="promo.html">PROMO</a>
+            <a href="pemesanan.html" class="active">PESAN</a>
+            <a href="kontak.html">KONTAK</a>
+        </nav>
+
+    </header>
+
+    <section class="judul">
+
+        <div class="icon">☕</div>
+
+        <h1>PEMESANAN IYASA COFFEE HOUSE</h1>
+
+        <p>Silakan isi data pemesanan kopi yang ingin Anda beli.</p>
+
+        <div class="garis"></div>
+
+    </section>
+
+    <div class="container">
+
+        <h2>Formulir Pemesanan</h2>
+
+        <form id="formPemesanan">
+
+            <table>
+
+                <tr>
+                    <td>Nama Pembeli</td>
+                    <td>
+                        <input
+                            type="text"
+                            id="nama"
+                            placeholder="Masukkan nama Anda"
+                            required>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Pilihan Kopi</td>
+                    <td>
+                        <select id="kopi" required>
+
+                            <option value="">-- Pilih Kopi --</option>
+
+                            <option value="Biji Kopi Liberika">
+                                Biji Kopi Liberika
+                            </option>
+
+                            <option value="Biji Kopi Arabika">
+                                Biji Kopi Arabika
+                            </option>
+
+                            <option value="Biji Kopi Robusta">
+                                Biji Kopi Robusta
+                            </option>
+
+                            <option value="Biji Kopi Toraja">
+                                Biji Kopi Toraja
+                            </option>
+
+                            <option value="Kopi Hijau Aceh Gayo">
+                                Kopi Hijau Aceh Gayo
+                            </option>
+
+                        </select>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Jumlah Pembelian</td>
+                    <td>
+                        <input
+                            type="number"
+                            id="jumlah"
+                            min="1"
+                            placeholder="Masukkan jumlah (kg)"
+                            required>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Keterangan Pengantaran</td>
+                    <td>
+                        <textarea
+                            id="keterangan"
+                            placeholder="Masukkan alamat lengkap dan keterangan pengantaran..."
+                            required></textarea>
+                    </td>
+                </tr>
+
+            </table>
+
+            <div class="tombol">
+                <button type="submit">🛒 KIRIM PESANAN</button>
+            </div>
+
+        </form>
+
+        <div class="catatan">
+            <b>Catatan:</b>
+            Pastikan nama, pilihan kopi, jumlah pembelian, dan alamat pengantaran sudah benar sebelum mengirim pesanan.
+        </div>
+
+        <div class="kontak">
+
+            <h3>Hubungi IYASA Coffee House</h3>
+
+            <p>
+                WhatsApp:
+                <a href="https://wa.me/628125306398" target="_blank">
+                    628125306398
+                </a>
+            </p>
+
+            <p>
+                Instagram:
+                <a href="https://www.instagram.com/iya_saaaa/" target="_blank">
+                    @iya_saaaa
+                </a>
+            </p>
+
+        </div>
+
+    </div>
+
+    <footer>
+
+        <p>© 2026 IYASA Coffee House</p>
+
+        <p>
+            WhatsApp:
+            <a href="https://wa.me/628125306398" target="_blank">
+                628125306398
+            </a>
+        </p>
+
+        <p>
+            Instagram:
+            <a href="https://www.instagram.com/iya_saaaa/" target="_blank">
+                @iya_saaaa
+            </a>
+        </p>
+
+    </footer>
+
+    <script>
+
+        document
+            .getElementById("formPemesanan")
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+                let nama =
+                    document.getElementById("nama").value;
+
+                let kopi =
+                    document.getElementById("kopi").value;
+
+                let jumlah =
+                    document.getElementById("jumlah").value;
+
+                let keterangan =
+                    document.getElementById("keterangan").value;
+
+                let pesan =
+                    "Halo IYASA Coffee House,%0A%0A" +
+                    "Saya ingin melakukan pemesanan.%0A%0A" +
+                    "Nama Pembeli: " + nama + "%0A" +
+                    "Pilihan Kopi: " + kopi + "%0A" +
+                    "Jumlah: " + jumlah + " kg%0A" +
+                    "Keterangan Pengantaran: " + keterangan +
+                    "%0A%0A" +
+                    "Mohon diproses pesanan saya. Terima kasih.";
+
+                let nomorWhatsApp = "628125306398";
+
+                let url =
+                    "https://wa.me/" +
+                    nomorWhatsApp +
+                    "?text=" +
+                    pesan;
+
+                window.open(url, "_blank");
+
+            });
+
+    </script>
+
+</body>
+
+</html>

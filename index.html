@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>IYASA Coffee House - Home</title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+
+        body {
+            font-family: Arial, sans-serif;
+
+            background: #F7E8D2;
+
+            color: #4A2918;
+        }
+
+
+        header {
+            background: #FFF9F1;
+
+            border-bottom: 1px solid #DDBF9D;
+        }
+
+
+        .navbar {
+            max-width: 1100px;
+
+            margin: auto;
+
+            padding: 16px 24px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+        }
+
+
+        .logo {
+            color: #4A2918;
+
+            text-decoration: none;
+
+            font-size: 22px;
+
+            font-weight: bold;
+        }
+
+
+        .logo img {
+            width: 100px;
+
+            height: 100px;
+
+            object-fit: contain;
+
+            display: block;
+
+            border-radius: 80%;
+        }
+
+
+        .logo small {
+            display: block;
+
+            font-size: 9px;
+
+            color: #B75E36;
+
+            letter-spacing: 2px;
+
+            text-align: center;
+        }
+
+
+        nav {
+            display: flex;
+
+            gap: 10px;
+
+            align-items: center;
+        }
+
+
+        nav a {
+            text-decoration: none;
+
+            color: #4A2918;
+
+            padding: 11px 18px;
+
+            border-radius: 20px;
+
+            font-weight: bold;
+
+            font-size: 13px;
+
+            transition: all 0.3s ease;
+        }
+
+
+        nav a:hover {
+            transform: translateY(-2px);
+
+            background: #E8CFB0;
+        }
+
+
+        nav a.active {
+            background: #7A4525;
+
+            color: white;
+
+            box-shadow:
+                0 5px 15px rgba(74, 41, 24, 0.25);
+        }
+
+
+        .container {
+            max-width: 1100px;
+
+            margin: auto;
+
+            padding: 55px 24px;
+        }
+
+
+        .hero {
+            background: linear-gradient(
+                135deg,
+                #E8CFB0,
+                #DDBF9D
+            );
+
+            border-radius: 28px;
+
+            padding: 55px;
+
+            display: grid;
+
+            grid-template-columns: 1.1fr 0.9fr;
+
+            gap: 35px;
+
+            align-items: center;
+
+            box-shadow:
+                0 12px 30px rgba(74, 41, 24, 0.12);
+        }
+
+
+        .hero b {
+            font-size: 14px;
+
+            color: #5C351F;
+        }
+
+
+        .hero h1 {
+            font-size: 46px;
+
+            line-height: 1.15;
+
+            margin: 12px 0;
+
+            color: #4A2918;
+        }
+
+
+        .hero p {
+            color: #6B5546;
+
+            line-height: 1.5;
+
+            font-size: 15px;
+        }
+
+
+        .hero-image {
+            height: 330px;
+
+            border-radius: 24px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 10px 25px rgba(75, 46, 30, 0.18);
+        }
+
+
+        .hero-image img {
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+            transition: 0.4s;
+        }
+
+
+        .hero-image:hover img {
+            transform: scale(1.05);
+        }
+
+
+        .btn {
+            display: inline-block;
+
+            margin-top: 20px;
+
+            padding: 13px 24px;
+
+            background: #7A4525;
+
+            color: white;
+
+            border-radius: 12px;
+
+            text-decoration: none;
+
+            font-weight: bold;
+
+            font-size: 13px;
+
+            transition: all 0.3s ease;
+
+            box-shadow:
+                0 5px 12px rgba(74, 41, 24, 0.18);
+        }
+
+
+        .btn:hover {
+            background: #4A2918;
+
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 8px 18px rgba(74, 41, 24, 0.25);
+        }
+
+
+        .section-title {
+            text-align: center;
+
+            margin: 60px 0 25px;
+        }
+
+
+        .section-title h2 {
+            font-size: 28px;
+
+            color: #4A2918;
+
+            margin-bottom: 7px;
+        }
+
+
+        .section-title p {
+            color: #6B5546;
+
+            font-size: 14px;
+        }
+
+
+        .features,
+        .products {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 20px;
+        }
+
+
+        .feature,
+        .card {
+            background: #FFF9F1;
+
+            border: 1px solid #DDBF9D;
+
+            border-radius: 20px;
+
+            padding: 25px;
+
+            text-align: center;
+
+            box-shadow:
+                0 7px 20px rgba(74, 41, 24, 0.08);
+
+            transition: all 0.3s ease;
+        }
+
+
+        .feature:hover,
+        .card:hover {
+            transform: translateY(-6px);
+
+            box-shadow:
+                0 12px 25px rgba(74, 41, 24, 0.14);
+        }
+
+
+        .icon {
+            font-size: 35px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .feature h3 {
+            margin-bottom: 8px;
+
+            color: #5A321B;
+        }
+
+
+        .feature p {
+            color: #6B5546;
+
+            font-size: 13px;
+
+            line-height: 1.5;
+        }
+
+
+        .card-img {
+            height: 180px;
+
+            border-radius: 15px;
+
+            overflow: hidden;
+
+            background: #4A2918;
+
+            margin-bottom: 15px;
+        }
+
+
+        .card-img img {
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+            transition: 0.4s;
+        }
+
+
+        .card:hover .card-img img {
+            transform: scale(1.08);
+        }
+
+
+        .card h3 {
+            color: #5A321B;
+
+            font-size: 18px;
+        }
+
+
+        .price {
+            color: #B75E36;
+
+            font-weight: bold;
+
+            margin-top: 7px;
+
+            font-size: 14px;
+        }
+
+
+        footer {
+            background: #4A2918;
+
+            color: white;
+
+            text-align: center;
+
+            padding: 28px 20px;
+
+            margin-top: 20px;
+        }
+
+
+        footer b {
+            font-size: 17px;
+        }
+
+
+        footer p {
+            margin-top: 7px;
+
+            font-size: 13px;
+
+            color: #F7E8D2;
+        }
+
+
+        @media (max-width: 800px) {
+
+            .navbar {
+                flex-direction: column;
+
+                gap: 15px;
+
+                padding: 15px;
+            }
+
+
+            nav {
+                flex-wrap: wrap;
+
+                justify-content: center;
+            }
+
+
+            .hero {
+                grid-template-columns: 1fr;
+
+                padding: 30px;
+            }
+
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+
+            .hero-image {
+                height: 300px;
+            }
+
+
+            .features,
+            .products {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .container {
+                padding: 35px 15px;
+            }
+
+
+            .hero {
+                padding: 25px;
+
+                border-radius: 22px;
+            }
+
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+
+            .hero-image {
+                height: 240px;
+            }
+
+
+            nav a {
+                padding: 9px 13px;
+
+                font-size: 12px;
+            }
+
+
+            .section-title {
+                margin-top: 45px;
+            }
+
+
+            .section-title h2 {
+                font-size: 24px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <div class="navbar">
+
+
+        <a class="logo"
+           href="index.html">
+
+            <img src="img/LOGO.png"
+                 alt="Logo IYASA Coffee House">
+
+            <small>
+                COFFEE HOUSE
+            </small>
+
+        </a>
+
+
+        <nav>
+
+            <a class="active"
+               href="index.html">
+
+                HOME
+
+            </a>
+
+
+            <a href="produk.html">
+
+                PRODUK
+
+            </a>
+
+
+            <a href="promo.html">
+
+                PROMO
+
+            </a>
+
+             <a href="pemesanan.html">
+                    PEMESANAN
+                </a>
+
+
+            <a href="kontak.html">
+
+                KONTAK
+
+            </a>
+
+        </nav>
+
+    </div>
+
+</header>
+
+
+<main class="container">
+
+
+    <section class="hero">
+
+
+        <div>
+
+
+            <b>
+                ☕ BIJI KOPI PILIHAN
+            </b>
+
+
+            <h1>
+                Rasa Istimewa Berawal dari
+                Biji Kopi Berkualitas.
+            </h1>
+
+
+            <p>
+                Nikmati berbagai pilihan biji kopi
+                dari Indonesia dengan aroma autentik
+                dan cita rasa yang khas.
+            </p>
+
+
+            <a class="btn"
+               href="produk.html">
+
+                LIHAT PRODUK →
+
+            </a>
+
+        </div>
+
+
+        <div class="hero-image">
+
+            <img src="img/biji kopi ARABIKA.jpeg"
+                 alt="Biji Kopi IYASA Coffee House">
+
+        </div>
+
+    </section>
+
+
+    <div class="section-title">
+
+        <h2>
+            Kenapa Memilih IYASA COFFEE HOUSE?
+        </h2>
+
+        <p>
+            Kualitas terbaik untuk pecinta kopi.
+        </p>
+
+    </div>
+
+
+    <section class="features">
+
+
+        <div class="feature">
+
+            <div class="icon">
+                🌱
+            </div>
+
+            <h3>
+                Biji Kopi Pilihan
+            </h3>
+
+            <p>
+                Dipilih dari biji kopi berkualitas
+                dengan karakter rasa khas.
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="icon">
+                ☕
+            </div>
+
+            <h3>
+                Aroma Autentik
+            </h3>
+
+            <p>
+                Aroma dan cita rasa kopi tetap
+                terjaga untuk pengalaman terbaik.
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="icon">
+                ⭐
+            </div>
+
+            <h3>
+                Kualitas Terbaik
+            </h3>
+
+            <p>
+                Kami mengutamakan kualitas
+                setiap produk.
+            </p>
+
+        </div>
+
+
+    </section>
+
+
+    <div class="section-title">
+
+        <h2>
+            Produk Unggulan
+        </h2>
+
+        <p>
+            Pilihan biji kopi terbaik dari
+            IYASA Coffee House.
+        </p>
+
+    </div>
+
+
+    <section class="products">
+
+
+        <div class="card">
+
+            <div class="card-img">
+
+                <img src="img/biji kopi ARABIKA.jpeg"
+                     alt="Biji Kopi Arabika">
+
+            </div>
+
+            <h3>
+                Arabika
+            </h3>
+
+            <div class="price">
+                Rp150.000 / kg
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-img">
+
+                <img src="img/biji kopi ROBUSTA.webp"
+                     alt="Biji Kopi Robusta">
+
+            </div>
+
+            <h3>
+                Robusta
+            </h3>
+
+            <div class="price">
+                Rp230.000 / kg
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-img">
+
+                <img src="img/biji kopi LIBERIKA.jpeg"
+                     alt="Biji Kopi Liberika">
+
+            </div>
+
+            <h3>
+                Liberika
+            </h3>
+
+            <div class="price">
+                Rp330.000 / kg
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+</main>
+
+
+<footer>
+
+    <b>
+        IYASA COFFEE HOUSE
+    </b>
+
+    <p>
+        Biji Kopi Pilihan • Aroma Autentik • Rasa Istimewa
+    </p>
+
+</footer>
+
+
+</body>
+
+</html>

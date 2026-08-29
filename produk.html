@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Produk - IYASA Coffee House</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+
+            background-color: #F7E8D2;
+
+            color: #4A2918;
+        }
+
+       
+        header {
+            background-color: #FFF9F1;
+            border-bottom: 1px solid #DDBF9D;
+        }
+
+        .navbar {
+            width: 100%;
+            min-height: 78px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 8px 45px;
+        }
+
+        .logo img {
+            width: 90px;
+            height: auto;
+            display: block;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #4A2918;
+
+            font-size: 13px;
+            font-weight: bold;
+
+            padding: 10px 16px;
+            border-radius: 20px;
+
+            transition: 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            background-color: #7A4525;
+            color: white;
+        }
+
+
+        .judul {
+            text-align: center;
+
+            padding: 45px 20px 30px;
+        }
+
+        .judul-icon {
+            font-size: 38px;
+        }
+
+        .judul h1 {
+            font-size: 34px;
+
+            margin: 5px 0;
+
+            color: #4A2918;
+        }
+
+        .judul p {
+            color: #6B5546;
+
+            font-size: 15px;
+        }
+
+        .garis {
+            width: 70px;
+            height: 3px;
+
+            background-color: #B75E36;
+
+            margin: 15px auto 0;
+
+            border-radius: 10px;
+        }
+
+        
+        .produk-container {
+            width: 100%;
+            max-width: 1250px;
+
+            margin: auto;
+
+            padding: 0 30px 60px;
+
+            display: grid;
+
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 28px;
+        }
+
+       
+        .produk-card {
+            background-color: #FFF9F1;
+
+            border: 1px solid #DDBF9D;
+
+            border-radius: 20px;
+
+            padding: 16px;
+
+            text-align: center;
+
+            box-shadow:
+                0 5px 15px rgba(74, 41, 24, 0.08);
+
+            transition: 0.3s;
+        }
+
+        .produk-card:hover {
+            transform: translateY(-7px);
+
+            box-shadow:
+                0 12px 25px rgba(74, 41, 24, 0.16);
+        }
+
+        
+        .gambar-produk {
+            width: 100%;
+            height: 250px;
+
+            border-radius: 15px;
+
+            overflow: hidden;
+
+            background-color: #E8CFB0;
+        }
+
+        .gambar-produk img {
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            display: block;
+
+            transition: 0.4s;
+        }
+
+        .produk-card:hover .gambar-produk img {
+            transform: scale(1.04);
+        }
+
+        
+        .produk-card h2 {
+            font-size: 21px;
+
+            margin-top: 16px;
+            margin-bottom: 9px;
+
+            color: #4A2918;
+        }
+
+        .deskripsi {
+            color: #6B5546;
+
+            font-size: 14px;
+
+            line-height: 1.5;
+
+            min-height: 65px;
+        }
+
+        
+
+        .harga {
+            color: #B75E36;
+
+            font-size: 19px;
+
+            font-weight: bold;
+
+            margin-top: 13px;
+        }
+
+        
+
+        .jumlah-box {
+            margin-top: 15px;
+        }
+
+        .jumlah-label {
+            font-size: 13px;
+
+            color: #6B5546;
+
+            margin-bottom: 8px;
+        }
+
+        .jumlah {
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            gap: 12px;
+        }
+
+        .jumlah button {
+            width: 38px;
+            height: 38px;
+
+            border: none;
+
+            border-radius: 50%;
+
+            background-color: #7A4525;
+
+            color: white;
+
+            font-size: 22px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .jumlah button:hover {
+            background-color: #4A2918;
+
+            transform: scale(1.08);
+        }
+
+        .jumlah span {
+            min-width: 35px;
+
+            font-size: 18px;
+
+            font-weight: bold;
+
+            text-align: center;
+
+            color: #4A2918;
+        }
+
+        
+
+        .total {
+            margin-top: 12px;
+
+            color: #4A2918;
+
+            font-size: 14px;
+        }
+
+        .total span {
+            color: #B75E36;
+
+            font-size: 18px;
+
+            font-weight: bold;
+        }
+
+        .pesan {
+            display: inline-block;
+
+            margin-top: 15px;
+
+            padding: 12px 24px;
+
+            background-color: #7A4525;
+
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 10px;
+
+            font-size: 13px;
+
+            font-weight: bold;
+
+            transition: 0.3s;
+        }
+
+        .pesan:hover {
+            background-color: #4A2918;
+
+            transform: scale(1.03);
+        }
+
+        footer {
+            background-color: #4A2918;
+
+            color: white;
+
+            text-align: center;
+
+            padding: 28px 20px;
+        }
+
+        footer b {
+            font-size: 17px;
+        }
+
+        footer p {
+            margin-top: 8px;
+
+            font-size: 13px;
+        }
+
+       
+        @media (max-width: 900px) {
+
+            .produk-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                flex-direction: column;
+
+                gap: 8px;
+
+                padding: 10px;
+            }
+
+            nav {
+                flex-wrap: wrap;
+
+                justify-content: center;
+            }
+
+            .produk-container {
+                grid-template-columns: 1fr;
+
+                padding-left: 15px;
+
+                padding-right: 15px;
+            }
+
+            .gambar-produk {
+                height: 280px;
+            }
+
+            .judul {
+                padding-top: 35px;
+            }
+
+            .judul h1 {
+                font-size: 29px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    
+    <header>
+
+        <div class="navbar">
+
+            <a href="produk.html" class="logo">
+
+                <img src="img/LOGO.png"
+                     alt="Logo IYASA Coffee House">
+
+            </a>
+
+
+            <nav>
+
+                <a href="index.html">
+                    HOME
+                </a>
+
+                <a href="produk.html" class="active">
+                    PRODUK
+                </a>
+
+                <a href="promo.html">
+                    PROMO
+                </a>
+
+                 <a href="pemesanan.html">
+                    PEMESANAN
+                </a>
+
+                <a href="kontak.html">
+                    KONTAK
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    
+    <section class="judul">
+
+        <div class="judul-icon">
+            ☕
+        </div>
+
+        <h1>
+            PRODUK KAMI
+        </h1>
+
+        <p>
+            Pilihan biji kopi terbaik untuk kamu.
+        </p>
+
+        <div class="garis"></div>
+
+    </section>
+
+
+   
+
+    <main class="produk-container">
+
+        <div class="produk-card">
+
+            <div class="gambar-produk">
+
+                <img src="img/biji kopi LIBERIKA.jpeg"
+                     alt="Biji Kopi Liberika">
+
+            </div>
+
+            <h2>
+                Biji Kopi LIBERIKA
+            </h2>
+
+            <p class="deskripsi">
+                Biji kopi dengan karakter rasa
+                yang unik dan aroma khas.
+            </p>
+
+            <div class="harga">
+                Rp330.000 / kg
+            </div>
+
+            <div class="jumlah-box">
+
+                <div class="jumlah-label">
+                    Jumlah
+                </div>
+
+                <div class="jumlah">
+
+                    <button onclick="ubahJumlah('liberika', -1)">
+                        −
+                    </button>
+
+                    <span id="jumlah-liberika">
+                        1
+                    </span>
+
+                    <button onclick="ubahJumlah('liberika', 1)">
+                        +
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="total">
+
+                Total:
+
+                <span id="total-liberika">
+                    Rp330.000
+                </span>
+
+            </div>
+
+            <a id="wa-liberika"
+               href="#"
+               class="pesan"
+               target="_blank">
+
+                PESAN SEKARANG
+
+            </a>
+
+        </div>
+
+
+
+        <div class="produk-card">
+
+            <div class="gambar-produk">
+
+                <img src="img/biji kopi ARABIKA.jpeg"
+                     alt="Biji Kopi Arabika">
+
+            </div>
+
+            <h2>
+                Biji Kopi ARABIKA
+            </h2>
+
+            <p class="deskripsi">
+                Kopi dengan aroma harum,
+                rasa lembut dan cita rasa khas.
+            </p>
+
+            <div class="harga">
+                Rp150.000 / kg
+            </div>
+
+            <div class="jumlah-box">
+
+                <div class="jumlah-label">
+                    Jumlah
+                </div>
+
+                <div class="jumlah">
+
+                    <button onclick="ubahJumlah('arabika', -1)">
+                        −
+                    </button>
+
+                    <span id="jumlah-arabika">
+                        1
+                    </span>
+
+                    <button onclick="ubahJumlah('arabika', 1)">
+                        +
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="total">
+
+                Total:
+
+                <span id="total-arabika">
+                    Rp150.000
+                </span>
+
+            </div>
+
+            <a id="wa-arabika"
+               href="#"
+               class="pesan"
+               target="_blank">
+
+                PESAN SEKARANG
+
+            </a>
+
+        </div>
+
+        <div class="produk-card">
+
+            <div class="gambar-produk">
+
+                <img src="img/biji kopi ROBUSTA.webp"
+                     alt="Biji Kopi Robusta">
+
+            </div>
+
+            <h2>
+                Biji Kopi ROBUSTA
+            </h2>
+
+            <p class="deskripsi">
+                Memiliki rasa kuat, pekat,
+                dan aroma kopi yang khas.
+            </p>
+
+            <div class="harga">
+                Rp230.000 / kg
+            </div>
+
+            <div class="jumlah-box">
+
+                <div class="jumlah-label">
+                    Jumlah
+                </div>
+
+                <div class="jumlah">
+
+                    <button onclick="ubahJumlah('robusta', -1)">
+                        −
+                    </button>
+
+                    <span id="jumlah-robusta">
+                        1
+                    </span>
+
+                    <button onclick="ubahJumlah('robusta', 1)">
+                        +
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="total">
+
+                Total:
+
+                <span id="total-robusta">
+                    Rp230.000
+                </span>
+
+            </div>
+
+            <a id="wa-robusta"
+               href="#"
+               class="pesan"
+               target="_blank">
+
+                PESAN SEKARANG
+
+            </a>
+
+        </div>
+
+        <div class="produk-card">
+
+            <div class="gambar-produk">
+
+                <img src="img/biji kopi TORAJA.jpg"
+                     alt="Biji Kopi Toraja">
+
+            </div>
+
+            <h2>
+                Biji Kopi TORAJA
+            </h2>
+
+            <p class="deskripsi">
+                Kopi khas Toraja dengan
+                karakter rasa yang khas.
+            </p>
+
+            <div class="harga">
+                Rp150.000 / kg
+            </div>
+
+            <div class="jumlah-box">
+
+                <div class="jumlah-label">
+                    Jumlah
+                </div>
+
+                <div class="jumlah">
+
+                    <button onclick="ubahJumlah('toraja', -1)">
+                        −
+                    </button>
+
+                    <span id="jumlah-toraja">
+                        1
+                    </span>
+
+                    <button onclick="ubahJumlah('toraja', 1)">
+                        +
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="total">
+
+                Total:
+
+                <span id="total-toraja">
+                    Rp150.000
+                </span>
+
+            </div>
+
+            <a id="wa-toraja"
+               href="#"
+               class="pesan"
+               target="_blank">
+
+                PESAN SEKARANG
+
+            </a>
+
+        </div>
+
+        <div class="produk-card">
+
+            <div class="gambar-produk">
+
+                <img src="img/Gayo-Red-Bourbon.webp"
+                     alt="Kopi Aceh Gayo">
+
+            </div>
+
+            <h2>
+                Kopi ACEH GAYO
+            </h2>
+
+            <p class="deskripsi">
+                Kopi khas Aceh Gayo dengan
+                aroma dan cita rasa yang menarik.
+            </p>
+
+            <div class="harga">
+                Rp240.000 / kg
+            </div>
+
+            <div class="jumlah-box">
+
+                <div class="jumlah-label">
+                    Jumlah
+                </div>
+
+                <div class="jumlah">
+
+                    <button onclick="ubahJumlah('gayo', -1)">
+                        −
+                    </button>
+
+                    <span id="jumlah-gayo">
+                        1
+                    </span>
+
+                    <button onclick="ubahJumlah('gayo', 1)">
+                        +
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="total">
+
+                Total:
+
+                <span id="total-gayo">
+                    Rp240.000
+                </span>
+
+            </div>
+
+            <a id="wa-gayo"
+               href="#"
+               class="pesan"
+               target="_blank">
+
+                PESAN SEKARANG
+
+            </a>
+
+        </div>
+
+
+    </main>
+
+    <footer>
+
+        <b>
+            IYASA COFFEE HOUSE
+        </b>
+
+        <p>
+            Biji Kopi Pilihan • Aroma Autentik • Rasa Istimewa
+        </p>
+
+    </footer>
+    
+    <script>
+
+        const nomorWA = "628125306398";
+
+        const produk = {
+
+            liberika: {
+                nama: "Biji Kopi LIBERIKA",
+                harga: 330000
+            },
+
+            arabika: {
+                nama: "Biji Kopi ARABIKA",
+                harga: 150000
+            },
+
+            robusta: {
+                nama: "Biji Kopi ROBUSTA",
+                harga: 230000
+            },
+
+            toraja: {
+                nama: "Biji Kopi TORAJA",
+                harga: 150000
+            },
+
+            gayo: {
+                nama: "Kopi ACEH GAYO",
+                harga: 240000
+            }
+
+        };
+
+        const jumlah = {
+
+            liberika: 1,
+            arabika: 1,
+            robusta: 1,
+            toraja: 1,
+            gayo: 1
+
+        };
+
+        function rupiah(angka) {
+
+            return "Rp" + angka.toLocaleString("id-ID");
+
+        }
+
+        function ubahJumlah(namaProduk, perubahan) {
+
+            jumlah[namaProduk] += perubahan;
+
+
+            if (jumlah[namaProduk] < 1) {
+
+                jumlah[namaProduk] = 1;
+
+            }
+
+            const data = produk[namaProduk];
+
+            const jumlahSekarang = jumlah[namaProduk];
+
+            const total =
+                data.harga * jumlahSekarang;
+
+
+            document.getElementById(
+                "jumlah-" + namaProduk
+            ).textContent = jumlahSekarang;
+
+
+            document.getElementById(
+                "total-" + namaProduk
+            ).textContent = rupiah(total);
+
+
+            const pesan =
+                "Halo IYASA Coffee House,%0A%0A" +
+
+                "Saya ingin memesan:%0A" +
+
+                "Produk: " + data.nama + "%0A" +
+
+                "Jumlah: " +
+                jumlahSekarang +
+                " kg%0A" +
+
+                "Harga: " +
+                rupiah(data.harga) +
+                " / kg%0A" +
+
+                "Total: " +
+                rupiah(total);
+
+
+            document.getElementById(
+                "wa-" + namaProduk
+            ).href =
+                "https://wa.me/" +
+                nomorWA +
+                "?text=" +
+                pesan;
+
+        }
+
+        Object.keys(produk).forEach(function(namaProduk) {
+
+            ubahJumlah(namaProduk, 0);
+
+        });
+
+    </script>
+
+</body>
+</html>

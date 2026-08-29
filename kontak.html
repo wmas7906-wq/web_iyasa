@@ -1,0 +1,811 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Kontak - IYASA Coffee House</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+            font-family: Arial, sans-serif;
+
+            background-color: #F7E8D2;
+
+            color: #4A2918;
+        }
+
+
+        header {
+            background-color: #FFF9F1;
+
+            border-bottom: 1px solid #DDBF9D;
+        }
+
+
+        .navbar {
+            width: 100%;
+            min-height: 78px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 8px 45px;
+        }
+
+
+        .logo img {
+            width: 90px;
+            height: auto;
+
+            display: block;
+        }
+
+        nav {
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+        }
+
+
+        nav a {
+            text-decoration: none;
+
+            color: #4A2918;
+
+            font-size: 13px;
+
+            font-weight: bold;
+
+            padding: 10px 16px;
+
+            border-radius: 20px;
+
+            transition: 0.3s;
+        }
+
+
+        nav a:hover,
+        nav a.active {
+            background-color: #7A4525;
+
+            color: white;
+        }
+
+
+        .judul {
+            text-align: center;
+
+            padding: 45px 20px 30px;
+
+            background-color: #F7E8D2;
+        }
+
+
+        .judul-icon {
+            font-size: 38px;
+
+            margin-bottom: 5px;
+        }
+
+
+        .judul h1 {
+            font-size: 30px;
+
+            margin-bottom: 8px;
+
+            color: #4A2918;
+        }
+
+
+        .judul p {
+            color: #6B5546;
+
+            font-size: 14px;
+        }
+
+
+        .garis {
+            width: 70px;
+
+            height: 3px;
+
+            background-color: #B75E36;
+
+            margin: 15px auto 0;
+
+            border-radius: 10px;
+        }
+
+
+        .kontak-container {
+            max-width: 1050px;
+
+            margin: 0 auto;
+
+            padding: 0 25px 70px;
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 28px;
+
+            background-color: #F7E8D2;
+        }
+
+
+        .kontak-card {
+            background-color: #FFF9F1;
+
+            border: 1px solid #DDBF9D;
+
+            border-radius: 22px;
+
+            padding: 28px;
+
+            box-shadow:
+                0 8px 25px rgba(74, 41, 24, 0.09);
+
+            transition: 0.3s;
+        }
+
+
+        .kontak-card:hover {
+            transform: translateY(-5px);
+
+            box-shadow:
+                0 12px 30px rgba(74, 41, 24, 0.14);
+        }
+
+
+        .card-title {
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            margin-bottom: 22px;
+        }
+
+
+        .card-icon {
+            width: 45px;
+
+            height: 45px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background-color: #7A4525;
+
+            color: white;
+
+            border-radius: 50%;
+
+            font-size: 21px;
+        }
+
+
+        .card-title h2 {
+            font-size: 19px;
+
+            color: #4A2918;
+        }
+
+
+        .card-title p {
+            color: #8B7465;
+
+            font-size: 11px;
+
+            margin-top: 3px;
+        }
+
+
+        .info-item {
+            display: flex;
+
+            align-items: flex-start;
+
+            gap: 14px;
+
+            padding: 15px 0;
+
+            border-bottom: 1px solid #E8D5C0;
+        }
+
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+
+        .info-icon {
+            width: 35px;
+
+            height: 35px;
+
+            flex-shrink: 0;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background-color: #E8CFB0;
+
+            border-radius: 10px;
+
+            font-size: 16px;
+        }
+
+
+        .info-text {
+            flex: 1;
+        }
+
+
+        .info-text strong {
+            display: block;
+
+            font-size: 12px;
+
+            margin-bottom: 5px;
+
+            color: #4A2918;
+        }
+
+
+        .info-text span {
+            color: #6B5546;
+
+            font-size: 13px;
+
+            line-height: 1.5;
+        }
+
+
+        .wa-link {
+            color: #7A4525;
+
+            text-decoration: none;
+
+            font-weight: bold;
+        }
+
+
+        .wa-link:hover {
+            text-decoration: underline;
+        }
+
+
+        .pesan-card {
+            background-color: #7A4525;
+
+            color: white;
+
+            border-radius: 22px;
+
+            padding: 32px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            text-align: center;
+
+            box-shadow:
+                0 8px 25px rgba(74, 41, 24, 0.15);
+        }
+
+
+        .pesan-icon {
+            font-size: 45px;
+
+            margin-bottom: 12px;
+        }
+
+
+        .pesan-card h2 {
+            font-size: 23px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .pesan-card p {
+            font-size: 13px;
+
+            line-height: 1.6;
+
+            color: #F7E8D2;
+
+            margin-bottom: 22px;
+        }
+
+
+        .wa-button,
+        .ig-button {
+            display: inline-block;
+
+            text-decoration: none;
+
+            padding: 13px 22px;
+
+            border-radius: 12px;
+
+            font-size: 13px;
+
+            font-weight: bold;
+
+            transition: 0.3s;
+        }
+
+
+        .wa-button {
+            background-color: #FFF9F1;
+
+            color: #5A351F;
+        }
+
+
+        .wa-button:hover {
+            transform: scale(1.04);
+
+            background-color: #F7E8D2;
+        }
+
+
+        .ig-button {
+            background-color: #E8CFB0;
+
+            color: #5A351F;
+
+            margin-top: 10px;
+        }
+
+
+        .ig-button:hover {
+            transform: scale(1.04);
+
+            background-color: #FFF9F1;
+        }
+
+
+        .jam {
+            margin-top: 22px;
+
+            padding-top: 20px;
+
+            border-top:
+                1px solid rgba(255, 255, 255, 0.25);
+        }
+
+
+        .jam-title {
+            font-size: 12px;
+
+            font-weight: bold;
+
+            margin-bottom: 7px;
+        }
+
+
+        .jam p {
+            margin: 0;
+
+            font-size: 13px;
+        }
+
+
+        footer {
+            background-color: #4A2918;
+
+            color: white;
+
+            text-align: center;
+
+            padding: 28px 20px;
+        }
+
+
+        footer b {
+            font-size: 17px;
+        }
+
+
+        footer p {
+            margin-top: 8px;
+
+            font-size: 13px;
+        }
+
+
+        @media (max-width: 800px) {
+
+            .kontak-container {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                flex-direction: column;
+
+                gap: 8px;
+
+                padding: 10px;
+            }
+
+
+            nav {
+                flex-wrap: wrap;
+
+                justify-content: center;
+            }
+
+
+            .judul {
+                padding-top: 35px;
+            }
+
+
+            .judul h1 {
+                font-size: 25px;
+            }
+
+
+            .kontak-container {
+                padding-left: 15px;
+
+                padding-right: 15px;
+
+                padding-bottom: 50px;
+            }
+
+
+            .kontak-card,
+            .pesan-card {
+                padding: 22px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <header>
+
+        <div class="navbar">
+
+
+            <a href="index.html"
+               class="logo">
+
+                <img src="img/LOGO.png"
+                     alt="Logo IYASA Coffee House">
+
+            </a>
+
+
+            <nav>
+    <a href="index.html">HOME</a>
+    <a href="produk.html">PRODUK</a>
+    <a href="promo.html">PROMO</a>
+    <a href="pemesanan.html">PEMESANAN</a>
+    <a href="kontak.html" class="active">KONTAK</a>
+</nav>
+        </div>
+
+    </header>
+
+
+    <section class="judul">
+
+
+        <div class="judul-icon">
+            ☕
+        </div>
+
+
+        <h1>
+            HUBUNGI IYASA COFFEE HOUSE
+        </h1>
+
+
+        <p>
+            Kami siap membantu informasi produk dan pemesanan.
+        </p>
+
+
+        <div class="garis"></div>
+
+    </section>
+
+
+    <main class="kontak-container">
+
+
+        <div class="kontak-card">
+
+
+            <div class="card-title">
+
+
+                <div class="card-icon">
+                    🏠
+                </div>
+
+
+                <div>
+
+                    <h2>
+                        Informasi Toko
+                    </h2>
+
+                    <p>
+                        Temukan informasi IYASA Coffee House
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="info-item">
+
+
+                <div class="info-icon">
+                    ☕
+                </div>
+
+
+                <div class="info-text">
+
+                    <strong>
+                        Nama Toko
+                    </strong>
+
+                    <span>
+                        IYASA COFFEE HOUSE
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="info-item">
+
+
+                <div class="info-icon">
+                    📍
+                </div>
+
+
+                <div class="info-text">
+
+                    <strong>
+                        Alamat
+                    </strong>
+
+                    <span>
+                        Kebon Gembong 03/03,
+                        Pageruyung, Kendal,
+                        Jawa Tengah
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="info-item">
+
+
+                <div class="info-icon">
+                    📞
+                </div>
+
+
+                <div class="info-text">
+
+                    <strong>
+                        Telepon
+                    </strong>
+
+                    <span>
+                        081225306398
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="info-item">
+
+
+                <div class="info-icon">
+                    💬
+                </div>
+
+
+                <div class="info-text">
+
+                    <strong>
+                        WhatsApp
+                    </strong>
+
+                    <span>
+
+                        <a href="https://wa.me/6281225306398"
+                           class="wa-link"
+                           target="_blank">
+
+                            081225306398
+
+                        </a>
+
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="info-item">
+
+
+                <div class="info-icon">
+                    📷
+                </div>
+
+
+                <div class="info-text">
+
+                    <strong>
+                        Instagram
+                    </strong>
+
+                    <span>
+                        @iya_saaaa
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="info-item">
+
+
+                <div class="info-icon">
+                    ✉️
+                </div>
+
+
+                <div class="info-text">
+
+                    <strong>
+                        Email
+                    </strong>
+
+                    <span>
+                        iyasacoffeehouse@gmail.com
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="pesan-card">
+
+
+            <div class="pesan-icon">
+                💬
+            </div>
+
+
+            <h2>
+                Ingin Memesan Kopi?
+            </h2>
+
+
+            <p>
+                Hubungi kami melalui WhatsApp
+                untuk melakukan pemesanan atau
+                menanyakan informasi produk.
+            </p>
+
+
+            <a href="https://wa.me/6281225306398?text=Halo%20IYASA%20Coffee%20House,%20saya%20ingin%20bertanya%20tentang%20produk."
+               class="wa-button"
+               target="_blank">
+
+                💬 CHAT VIA WHATSAPP
+
+            </a>
+
+
+            <a href="https://www.instagram.com/iya_saaaa/"
+               class="ig-button"
+               target="_blank">
+
+                📷 KUNJUNGI INSTAGRAM
+
+            </a>
+
+
+            <div class="jam">
+
+
+                <div class="jam-title">
+                    🕐 JAM BUKA
+                </div>
+
+
+                <p>
+                    08.00 – 21.00 WIB
+                </p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <footer>
+
+
+        <b>
+            IYASA COFFEE HOUSE
+        </b>
+
+
+        <p>
+            Biji Kopi Pilihan • Aroma Autentik • Rasa Istimewa
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>
